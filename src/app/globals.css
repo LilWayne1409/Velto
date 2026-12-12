@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-dashboard-theme].dark, [data-dashboard-theme].dark *));
+
+:root {
+  --background: #f5f7fa;
+  --foreground: #172033;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Inter, Arial, Helvetica, sans-serif;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 18mm;
+  }
+
+  body {
+    background: white !important;
+  }
+
+  body * {
+    visibility: hidden !important;
+  }
+
+  #printable-invoice,
+  #printable-invoice *,
+  #printable-work-report,
+  #printable-work-report * {
+    visibility: visible !important;
+  }
+
+  #printable-invoice,
+  #printable-work-report {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+  }
+}
+
+@media screen {
+  [data-dashboard-theme].dark {
+    color: #e2e8f0;
+    background: #0f172a;
+    color-scheme: dark;
+  }
+
+  [data-dashboard-theme].dark .bg-white { background-color: #1e293b; }
+  [data-dashboard-theme].dark .bg-slate-50 { background-color: #0f172a; }
+  [data-dashboard-theme].dark .bg-slate-100 { background-color: #334155; }
+  [data-dashboard-theme].dark :is(button, a).bg-slate-900 { background-color: #475569; }
+  [data-dashboard-theme].dark :is(button, a).hover\:bg-slate-800:hover { background-color: #64748b; }
+  [data-dashboard-theme].dark .hover\:bg-slate-50:hover,
+  [data-dashboard-theme].dark .hover\:bg-slate-100:hover { background-color: #334155; }
+  [data-dashboard-theme].dark .hover\:text-slate-950:hover { color: #f8fafc; }
+
+  [data-dashboard-theme].dark :is(.text-slate-800, .text-slate-900, .text-slate-950) { color: #f8fafc; }
+  [data-dashboard-theme].dark .text-slate-700 { color: #e2e8f0; }
+  [data-dashboard-theme].dark .text-slate-600 { color: #cbd5e1; }
+  [data-dashboard-theme].dark :is(.text-slate-500, .text-slate-400) { color: #aab8ca; }
+  [data-dashboard-theme].dark .text-slate-300 { color: #cbd5e1; }
+  [data-dashboard-theme].dark .border-slate-100 { border-color: #334155; }
+  [data-dashboard-theme].dark .border-slate-200 { border-color: #475569; }
+  [data-dashboard-theme].dark :is(.border-slate-300, .border-slate-400) { border-color: #64748b; }
+  [data-dashboard-theme].dark .divide-slate-100 > :not([hidden]) ~ :not([hidden]) { border-color: #334155; }
+  [data-dashboard-theme].dark .focus\:border-slate-600:focus { border-color: #94a3b8; }
+
+  [data-dashboard-theme].dark :is(input:not([type="checkbox"], [type="radio"], [type="hidden"], [type="file"]), textarea, select) {
+    background-color: #0f172a;
+    color: #f1f5f9;
+  }
+  [data-dashboard-theme].dark :is(input, textarea)::placeholder { color: #aab8ca; opacity: 1; }
+  [data-dashboard-theme].dark input[type="file"]::file-selector-button {
+    background-color: #334155;
+    color: #f1f5f9;
+  }
+
+  [data-dashboard-theme].dark .bg-red-50 { background-color: #3f1d2b; }
+  [data-dashboard-theme].dark .text-red-700 { color: #fca5a5; }
+  [data-dashboard-theme].dark .bg-blue-50 { background-color: #1e3a5f; }
+  [data-dashboard-theme].dark .text-blue-700 { color: #93c5fd; }
+  [data-dashboard-theme].dark :is(.bg-amber-50, .bg-amber-100) { background-color: #4a3410; }
+  [data-dashboard-theme].dark :is(.text-amber-700, .text-amber-800, .text-amber-900, .text-amber-950) { color: #fcd34d; }
+  [data-dashboard-theme].dark .bg-emerald-50 { background-color: #064e3b; }
+  [data-dashboard-theme].dark :is(.text-emerald-700, .text-emerald-800, .text-emerald-950) { color: #a7f3d0; }
+  [data-dashboard-theme].dark :is(.bg-violet-50, .bg-violet-50\/60) { background-color: #3b2a63; }
+  [data-dashboard-theme].dark .text-violet-700 { color: #ddd6fe; }
+  [data-dashboard-theme].dark .bg-indigo-50\/50 { background-color: #312e61; }
+  [data-dashboard-theme].dark :is(.text-indigo-700, .text-indigo-800) { color: #c7d2fe; }
+  [data-dashboard-theme].dark .bg-orange-50 { background-color: #4a2c12; }
+  [data-dashboard-theme].dark .text-orange-700 { color: #fdba74; }
+  [data-dashboard-theme].dark :is(.border-emerald-200, .border-indigo-200, .border-violet-200) { border-color: #64748b; }
+}
+

@@ -1,0 +1,1 @@
+-- Verwende keine echten Kundendaten. Dieser Seed enthält keine Demo-Daten.

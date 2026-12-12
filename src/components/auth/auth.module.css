@@ -1,0 +1,71 @@
+.page { min-height: 100vh; }
+.formCard {
+  max-width: 32rem;
+  border: 1px solid #d5e9e7;
+  border-radius: 1.5rem;
+  background: #fff;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  box-shadow: 0 24px 70px #102a3516;
+}
+.preview {
+  border: 1px solid #ffffffa6;
+  background: #ffffffa3;
+  box-shadow: 0 18px 45px #102a350c;
+}
+.previewIcon {
+  display: grid;
+  width: 3rem;
+  height: 3rem;
+  flex: none;
+  place-items: center;
+  border-radius: 0.9rem;
+  background: #e5f5f3;
+  color: #07696d;
+}
+.previewItem {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  border-radius: 0.9rem;
+  background: #f0faf8;
+  padding: 1rem;
+  color: #153d45;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.label { display: block; color: #153d45; font-size: 0.875rem; font-weight: 600; }
+.input {
+  display: block;
+  width: 100%;
+  min-height: 3rem;
+  margin-top: 0.5rem;
+  border: 1px solid #a9ccca;
+  border-radius: 0.75rem;
+  background: #fff;
+  padding: 0.7rem 0.85rem;
+  color: #102a35;
+  font-size: 1rem;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+.input::placeholder { color: #71878b; opacity: 1; }
+.input:focus-visible { outline: 2px solid #087f82; outline-offset: 2px; border-color: #087f82; }
+.input:read-only { background: #f0faf8; }
+.passwordInput { padding-right: 3.5rem; }
+.passwordToggle {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.25rem;
+  display: grid;
+  width: 2.75rem;
+  height: 3rem;
+  place-items: center;
+  border-radius: 0.6rem;
+  color: #31555a;
+  cursor: pointer;
+}
+.passwordToggle:hover { color: #07696d; background: #e5f5f3; }
+.textLink { color: #07696d; font-weight: 650; }
+.textLink:hover { color: #044b4e; text-decoration: underline; text-underline-offset: 3px; }
+.submit:disabled { cursor: not-allowed; opacity: 0.65; transform: none; }
+.alert { border: 1px solid #f0b5b5; border-radius: 0.75rem; background: #fff2f2; padding: 0.75rem 1rem; color: #8e2424; }
+.notice { border: 1px solid #a9d8cd; border-radius: 0.75rem; background: #f0faf8; padding: 0.75rem 1rem; color: #153d45; }

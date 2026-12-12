@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#172033" />
+    <title>Offline-Auftragsanfrage | Velto Scope</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: Arial, Helvetica, sans-serif;
+        background: #f5f7fa;
+        color: #172033;
+      }
+
+      body {
+        margin: 0;
+      }
+
+      main {
+        width: min(100% - 2rem, 48rem);
+        margin: 2rem auto;
+      }
+
+      section,
+      .notice {
+        margin-top: 1rem;
+        padding: 1.25rem;
+        border: 1px solid #dbe2ea;
+        border-radius: 0.75rem;
+        background: white;
+      }
+
+      .notice {
+        border-color: #fcd34d;
+        background: #fffbeb;
+        color: #78350f;
+        line-height: 1.5;
+      }
+
+      h1,
+      h2 {
+        margin-top: 0;
+      }
+
+      label {
+        display: block;
+        margin-top: 1rem;
+        font-size: 0.9rem;
+        font-weight: 600;
+      }
+
+      input,
+      textarea,
+      select {
+        box-sizing: border-box;
+        display: block;
+        width: 100%;
+        margin-top: 0.4rem;
+        padding: 0.7rem;
+        border: 1px solid #cbd5e1;
+        border-radius: 0.45rem;
+        background: white;
+        color: #172033;
+        font: inherit;
+      }
+
+      textarea {
+        resize: vertical;
+      }
+
+      button {
+        min-height: 2.75rem;
+        margin-top: 1rem;
+        padding: 0 1rem;
+        border: 0;
+        border-radius: 0.5rem;
+        background: #172033;
+        color: white;
+        font: inherit;
+        cursor: pointer;
+      }
+
+      button.secondary {
+        border: 1px solid #cbd5e1;
+        background: white;
+        color: #172033;
+      }
+
+      button:disabled {
+        cursor: not-allowed;
+        opacity: 0.55;
+      }
+
+      fieldset {
+        min-width: 0;
+        margin: 0;
+        padding: 0;
+        border: 0;
+      }
+
+      .draft {
+        padding: 1rem 0;
+        border-top: 1px solid #e2e8f0;
+      }
+
+      .draft p {
+        margin-bottom: 0;
+        color: #475569;
+        white-space: pre-wrap;
+      }
+
+      .muted {
+        color: #64748b;
+        line-height: 1.5;
+      }
+    </style>
+    <script>window.VELTO_OFFLINE_MODE_ENABLED = false;</script>
+    <script src="/offline-order-request.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <a href="/orders">Zurück zu Aufträgen</a>
+      <h1>Offline-Auftragsanfrage</h1>
+      <p class="muted">
+        Die Offline-Erfassung ist vorübergehend deaktiviert. Bereits gespeicherte
+        Anfragen kannst du bei bestehender Verbindung synchronisieren.
+      </p>
+
+      <p class="notice">
+        Datenschutz: Die Anfrage wird lokal auf diesem Gerät gespeichert und kann
+        Kundennamen, Adresse und Kontaktdaten enthalten. Nutze ein geschütztes,
+        nicht gemeinsam verwendetes Gerät und synchronisiere oder lösche Entwürfe
+        zeitnah. Es werden keine Kunden- oder Objektlisten offline gespeichert.
+      </p>
+
+      <p id="connection-status" role="status" aria-live="polite" class="muted">
+        Anmeldestatus wird geprüft …
+      </p>
+
+      <section>
+        <h2>Anfrage erfassen</h2>
+        <form id="request-form">
+          <fieldset id="request-fields" disabled>
+            <label>
+              Auftragsname *
+              <input name="title" required minlength="3" maxlength="160" autocomplete="off" />
+            </label>
+            <label>
+              Kundenname *
+              <input name="customerName" required minlength="2" maxlength="200" autocomplete="off" />
+            </label>
+            <label>
+              Objektadresse
+              <input name="propertyAddress" maxlength="300" autocomplete="off" />
+            </label>
+            <label>
+              Ansprechpartner
+              <input name="contactName" maxlength="150" autocomplete="off" />
+            </label>
+            <label>
+              Telefon
+              <input name="contactPhone" type="tel" maxlength="50" autocomplete="off" />
+            </label>
+            <label>
+              E-Mail
+              <input name="contactEmail" type="email" maxlength="254" autocomplete="off" />
+            </label>
+            <label>
+              Gewünschter Termin
+              <input name="requestedDate" type="date" />
+            </label>
+            <label>
+              Priorität
+              <select name="priority">
+                <option value="low">Niedrig</option>
+                <option value="normal" selected>Normal</option>
+                <option value="high">Hoch</option>
+                <option value="urgent">Dringend</option>
+              </select>
+            </label>
+            <label>
+              Beschreibung
+              <textarea name="description" maxlength="5000" rows="5"></textarea>
+            </label>
+            <button type="submit">Anfrage lokal speichern</button>
+          </fieldset>
+        </form>
+      </section>
+
+      <section>
+        <h2>Wartende Anfragen</h2>
+        <p class="muted">
+          Synchronisieren überträgt die Anfrage an dein Unternehmen. Sie wird
+          dadurch noch nicht als Auftrag angelegt.
+        </p>
+        <button id="sync-button" type="button" disabled>Anfragen synchronisieren</button>
+        <div id="draft-list" aria-live="polite"></div>
+      </section>
+    </main>
+  </body>
+</html>

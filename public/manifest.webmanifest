@@ -1,0 +1,25 @@
+{
+  "name": "Velto Scope",
+  "short_name": "Velto",
+  "description": "Kunden, Einsatzorte und Aufträge für kleine Dienstleistungsunternehmen organisieren.",
+  "start_url": "/dashboard",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f5f7fa",
+  "theme_color": "#172033",
+  "lang": "de-DE",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

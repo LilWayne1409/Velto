@@ -1,0 +1,40 @@
+{
+  "name": "velto-scope",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "worker:ai": "node --experimental-strip-types src/modules/ai/email-analysis-worker.ts",
+    "worker:mailboxes": "node --experimental-strip-types src/modules/email/microsoft-mailbox-worker.ts",
+    "lint": "eslint src middleware.ts next.config.ts",
+    "test": "node --test --experimental-strip-types src/app/api/notification-counts/route.test.ts src/components/layout/app-shell.test.ts src/components/email/email-badges.test.ts src/lib/format.test.ts src/lib/region-schema.test.ts src/lib/region-update.test.ts src/lib/invoice-status.test.ts src/lib/theme.test.ts src/lib/organization-context.test.ts src/modules/demo/demo-data.test.ts src/modules/search/global-search.test.ts src/modules/reminders/reminder.test.ts src/modules/analytics/period.test.ts src/modules/analytics/metrics.test.ts src/modules/customers/pagination.test.ts src/modules/customers/customer-queries.test.ts src/modules/documents/document-download.test.ts src/modules/properties/property-record.test.ts src/modules/work-reports/offline-schema.test.ts src/modules/work-reports/report-entry.test.ts src/modules/work-reports/work-reports-page.test.ts src/modules/work-reports/work-time.test.ts src/modules/work-reports/media.test.ts src/modules/work-reports/media-route.test.ts src/modules/orders/offline-request-schema.test.ts src/modules/orders/order-create-schema.test.ts src/modules/orders/order-edit-schema.test.ts src/modules/email/contract.test.ts src/modules/email/attachment-status.test.ts src/modules/email/providers/postmark.test.ts src/modules/email/inbound-processor.test.ts src/modules/email/microsoft-mailbox.test.ts src/modules/email/outbound-reply.test.ts src/modules/email/reply-approval.test.ts src/modules/ai/email-analysis-schema.test.ts src/modules/ai/email-analysis-policy.test.ts src/modules/ai/email-analysis-workflow.test.ts src/modules/ai/draft-assignment.test.ts src/modules/ai/draft-review.test.ts src/modules/ai/customer-from-review.test.ts src/modules/ai/property-from-review.test.ts src/modules/ai/email-analysis-queue.test.ts src/modules/ai/email-analysis-status.test.ts src/modules/ai/external-analysis.test.ts src/modules/ai/openai-compatible.test.ts src/modules/ai/work-report-assistant.test.ts src/modules/ai/work-report-assistant-route.test.ts",
+    "postinstall": "prisma skills sync || exit 0"
+  },
+  "dependencies": {
+    "@hookform/resolvers": "^7.0.10",
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.120.0",
+    "clsx": "^2.1.1",
+    "lucide-react": "^1.87.0",
+    "next": "16.5.0",
+    "parse5": "^7.3.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-hook-form": "^7.92.0",
+    "tailwind-merge": "^3.7.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "16.5.0",
+    "prisma": "^8.0.0-rc.40",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5"
+  }
+}

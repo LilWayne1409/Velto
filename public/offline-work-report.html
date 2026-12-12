@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#172033" />
+    <title>Offline-Arbeitsbericht | Velto Scope</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: Arial, Helvetica, sans-serif;
+        background: #f5f7fa;
+        color: #172033;
+      }
+
+      body {
+        margin: 0;
+      }
+
+      main {
+        width: min(100% - 2rem, 48rem);
+        margin: 2rem auto;
+      }
+
+      section,
+      .notice {
+        margin-top: 1rem;
+        padding: 1.25rem;
+        border: 1px solid #dbe2ea;
+        border-radius: 0.75rem;
+        background: white;
+      }
+
+      .notice {
+        border-color: #fcd34d;
+        background: #fffbeb;
+        color: #78350f;
+        line-height: 1.5;
+      }
+
+      h1,
+      h2 {
+        margin-top: 0;
+      }
+
+      label {
+        display: block;
+        margin-top: 1rem;
+        font-size: 0.9rem;
+        font-weight: 600;
+      }
+
+      input,
+      textarea {
+        box-sizing: border-box;
+        display: block;
+        width: 100%;
+        margin-top: 0.4rem;
+        padding: 0.7rem;
+        border: 1px solid #cbd5e1;
+        border-radius: 0.45rem;
+        background: white;
+        color: #172033;
+        font: inherit;
+      }
+
+      textarea {
+        resize: vertical;
+      }
+
+      button {
+        min-height: 2.75rem;
+        margin-top: 1rem;
+        padding: 0 1rem;
+        border: 0;
+        border-radius: 0.5rem;
+        background: #172033;
+        color: white;
+        font: inherit;
+        cursor: pointer;
+      }
+
+      button.secondary {
+        border: 1px solid #cbd5e1;
+        background: white;
+        color: #172033;
+      }
+
+      button:disabled {
+        cursor: not-allowed;
+        opacity: 0.55;
+      }
+
+      .draft {
+        padding: 1rem 0;
+        border-top: 1px solid #e2e8f0;
+      }
+
+      .draft p {
+        margin-bottom: 0;
+        color: #475569;
+        white-space: pre-wrap;
+      }
+
+      .muted {
+        color: #64748b;
+        line-height: 1.5;
+      }
+    </style>
+    <script>window.VELTO_OFFLINE_MODE_ENABLED = false;</script>
+    <script src="/offline-work-report.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <a href="/work-reports">Zurück zu Arbeitsberichte</a>
+      <h1>Offline-Arbeitsbericht</h1>
+      <p class="muted">
+        Die Offline-Erfassung ist vorübergehend deaktiviert. Bereits gespeicherte
+        Entwürfe kannst du bei bestehender Verbindung synchronisieren.
+      </p>
+
+      <p class="notice">
+        Datenschutz: Entwürfe werden lokal in diesem Browser gespeichert, bis sie
+        synchronisiert oder gelöscht werden. Nutze das nur auf einem geschützten,
+        nicht gemeinsam verwendeten Gerät. Speichere keine unnötigen Kundendaten.
+      </p>
+
+      <p id="connection-status" role="status" aria-live="polite" class="muted">
+        Anmeldestatus wird geprüft …
+      </p>
+
+      <section>
+        <h2>Bericht erfassen</h2>
+        <form id="report-form">
+          <fieldset id="report-fields" disabled>
+            <label>
+              Auftragsnummer *
+              <input name="orderNumber" required maxlength="80" autocomplete="off" />
+            </label>
+            <label>
+              Datum *
+              <input name="reportDate" type="date" required />
+            </label>
+            <label>
+              Ausgeführte Arbeiten *
+              <textarea name="workPerformed" required minlength="3" maxlength="5000" rows="4"></textarea>
+            </label>
+            <label>
+              Verwendetes Material
+              <textarea name="usedMaterial" maxlength="2000" rows="2"></textarea>
+            </label>
+            <label>
+              Ergebnis
+              <textarea name="result" maxlength="2000" rows="2"></textarea>
+            </label>
+            <label>
+              Offene Punkte
+              <textarea name="openItems" maxlength="2000" rows="2"></textarea>
+            </label>
+            <button type="submit">Entwurf auf diesem Gerät speichern</button>
+          </fieldset>
+        </form>
+      </section>
+
+      <section>
+        <h2>Wartende Entwürfe</h2>
+        <p class="muted">
+          Synchronisieren sendet Berichte als eingereicht an dein Unternehmen. Die
+          Berechtigung für Auftrag und Mitarbeiter wird dabei erneut geprüft.
+        </p>
+        <button id="sync-button" type="button" disabled>Entwürfe synchronisieren</button>
+        <div id="draft-list" aria-live="polite"></div>
+      </section>
+    </main>
+  </body>
+</html>
